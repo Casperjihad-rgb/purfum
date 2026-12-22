@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON AURÉLIA | Haute Parfumerie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    :root {
+      --bg-dark: #0e0d0c;
+      --bg-card: #161412;
+      --gold: #c9a96e;
+      --gold-light: #e2c996;
+      --text-main: #f4efe6;
+      --text-muted: #a69d91;
+      --border: rgba(201, 169, 110, 0.22);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Montserrat", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---------- HEADER / NAVBAR ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(14, 13, 12, 0.9), transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background:
+        radial-gradient(circle at center, rgba(201, 169, 110, 0.08) 0%, transparent 60%),
+        linear-gradient(to bottom, rgba(14, 13, 12, 0.65), var(--bg-dark)),
+        url("https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      max-width: 820px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.6rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: all 0.35s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* ---------- SECTION SHARED ---------- */
+    section {
+      padding: 6.5rem 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header span {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---------- COLLECTION GRID ---------- */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      filter: contrast(1.05) brightness(0.92);
+    }
+
+    .product-info {
+      padding: 2rem 1.8rem;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-info .note {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .product-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 0.7rem;
+    }
+
+    .product-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- STORY SECTION ---------- */
+    .story {
+      background: #12100e;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .story-img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .story-text span {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .story-text h2 {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 400;
+      margin: 0.8rem 0 1.4rem;
+      line-height: 1.2;
+    }
+
+    .story-text p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ---------- NEWSLETTER / FOOTER ---------- */
+    footer {
+      padding: 5.5rem 6% 2.5rem;
+      text-align: center;
+    }
+
+    .newsletter {
+      max-width: 520px;
+      margin: 0 auto 4rem;
+    }
+
+    .newsletter h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+
+    .newsletter p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 0.5rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      outline: none;
+      letter-spacing: 0.05em;
+    }
+
+    .newsletter-form button {
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">Aurélia</a>
+    <nav>
+      <ul>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#story">Maison</a></li>
+        <li><a href="#contact">Private List</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <p class="eyebrow">Haute Parfumerie · Paris &amp; Marrakech</p>
+    <h1>The Art of <em>Unforgettable</em> Scent</h1>
+    <p>
+      Rare botanicals, aged oud, and hand-harvested ambergris distilled into timeless extraits de parfum.
+    </p>
+    <a href="#collection" class="btn">Explore Collection</a>
+  </section>
+
+  <!-- Signature Collection -->
+  <section id="collection">
+    <div class="section-header">
+      <span>Signature Extraits</span>
+      <h2>The Collection</h2>
+    </div>
+
+    <div class="collection-grid">
+      <article class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80"
+          alt="Nuit d'Or Perfume"
+          class="product-img"
+        />
+        <div class="product-info">
+          <div>
+            <div class="note">Oud · Saffron · Amber</div>
+            <h3>Nuit d'Or</h3>
+            <p>A velvety evening elixir opening with Persian saffron over smoky Atlas cedarwood.</p>
+          </div>
+          <div class="price">$290</div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+          alt="Rose Impériale Perfume"
+          class="product-img"
+        />
+        <div class="product-info">
+          <div>
+            <div class="note">Damask Rose · Bergamot · Musk</div>
+            <h3>Rose Impériale</h3>
+            <p>Radiant petals softened by sunlit Calabrian bergamot and white cashmere musk.</p>
+          </div>
+          <div class="price">$265</div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80"
+          alt="Éclat Blanc Perfume"
+          class="product-img"
+        />
+        <div class="product-info">
+          <div>
+            <div class="note">Iris · Sandalwood · Vanilla</div>
+            <h3>Éclat Blanc</h3>
+            <p>Luminous Florentine iris wrapped in creamy Mysore sandalwood and smoked vanilla.</p>
+          </div>
+          <div class="price">$280</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Maison Story -->
+  <section id="story" class="story">
+    <div class="story-container">
+      <img
+        src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=80"
+        alt="Perfume Craftsmanship"
+        class="story-img"
+      />
+      <div class="story-text">
+        <span>Our Heritage</span>
+        <h2>Crafted in Small Batches, Aged to Perfection</h2>
+        <p>
+          Every flacon of Maison Aurélia is macerated for twelve weeks to allow its natural essences to marry in complete darkness.
+        </p>
+        <p>
+          We source our raw ingredients directly from family-owned harvests—from Damask roses picked at dawn to rare resins steeped in tradition.
+        </p>
+        <a href="#contact" class="btn">Request a Discovery Set</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Newsletter -->
+  <footer id="contact">
+    <div class="newsletter">
+      <h3>Join the Private List</h3>
+      <p>Receive early access to limited-edition harvests and private salon invitations.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for joining Maison Aurélia.');">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Maison Aurélia. All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
